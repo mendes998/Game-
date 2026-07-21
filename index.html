@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal de Pesquisa - Setor Zero</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="crt-overlay"></div>
+
+  <div id="interface-principal">
+    
+    <!-- NOVO: Painel HUD de Status Fixo -->
+    <header id="hud-top">
+      <div class="hud-item">
+        <span class="hud-label">OBJETIVO:</span>
+        <span id="hud-objetivo">Investigar os arquivos da memória</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">INTRUSÃO DA ANOMALIA:</span>
+        <div class="barra-fundo">
+          <div id="barra-perigo" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- O Terminal Antigo -->
+    <div id="terminal">
+      <div id="output"></div>
+      
+      <div class="prompt-container" id="prompt-area" style="display: none;">
+        <span class="prompt-label">guest@setor-zero:~$</span>
+        <input type="text" id="comando-input" autofocus autocomplete="off" spellcheck="false" placeholder="Digite um comando ou use os botões abaixo...">
+      </div>
+    </div>
+
+    <!-- NOVO: Barra de Botões Rápidos para Ajudar o Jogador -->
+    <footer id="botoes-rapidos" style="display: none;">
+      <button class="btn-comando" onclick="executarAcaoRapida('help')">[ AJUDA ]</button>
+      <button class="btn-comando" onclick="executarAcaoRapida('ls')">[ ARQUIVOS (LS) ]</button>
+      <button class="btn-comando" onclick="executarAcaoRapida('sensors')">[ SENSORES ]</button>
+      <button class="btn-comando" onclick="executarAcaoRapida('clear')">[ LIMPAR TELA ]</button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
